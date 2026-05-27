@@ -1,0 +1,179 @@
+/* =========================================
+   CSS สำหรับหน้า สินค้าทั้งหมด (products.css)
+   ========================================= */
+
+/* --- BREADCRUMB --- */
+.breadcrumb-container {
+    padding: 15px 20px;
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.breadcrumb-container a { color: #555; transition: 0.2s; }
+.breadcrumb-container a:hover { color: #5d3ebd; }
+.breadcrumb-container .separator { color: #ccc; font-size: 10px; }
+.breadcrumb-container .current { color: #5d3ebd; font-weight: 500; }
+
+/* --- MAIN LAYOUT (โครงสร้างแยกซ้าย-ขวา) --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 25px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+/* --- SIDEBAR FILTERS (เมนูด้านซ้าย) --- */
+.sidebar {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    align-self: start;
+}
+.sidebar-section {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.filter-title { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #222; }
+.filter-subtitle { font-size: 14px; font-weight: 500; margin-bottom: 15px; color: #444; }
+.divider { border: none; border-top: 1px solid #eee; margin: 0 0 20px 0; }
+
+.category-list { list-style: none; }
+.category-list li { margin-bottom: 12px; }
+.category-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #555;
+    transition: 0.2s;
+    text-decoration: none;
+}
+.category-list a:hover { color: #5d3ebd; }
+.category-list a i { width: 20px; color: #888; }
+.category-list .count { color: #aaa; font-size: 12px; }
+
+/* ตัวกรองราคา */
+.price-slider-mock { margin-bottom: 15px; }
+.slider-track {
+    height: 4px; background-color: #eee; border-radius: 2px;
+    position: relative; margin-bottom: 10px;
+}
+.slider-progress {
+    position: absolute; left: 0; right: 20%; height: 100%;
+    background-color: #5d3ebd; border-radius: 2px;
+}
+.slider-handle {
+    position: absolute; width: 14px; height: 14px; background-color: #fff;
+    border: 2px solid #5d3ebd; border-radius: 50%; top: -5px; cursor: pointer;
+}
+.slider-handle.left { left: 0; }
+.slider-handle.right { right: 20%; }
+.price-labels { display: flex; justify-content: space-between; font-size: 12px; color: #666; }
+.price-preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.price-preset-grid button {
+    background-color: #f8f9fa; border: 1px solid #eee; padding: 8px;
+    border-radius: 6px; font-size: 11px; color: #555; cursor: pointer; transition: 0.2s;
+}
+.price-preset-grid button:hover { border-color: #5d3ebd; color: #5d3ebd; }
+
+/* ตัวกรองแบรนด์ */
+.search-brand input {
+    width: 100%; padding: 10px; border: 1px solid #eee;
+    border-radius: 6px; font-size: 13px; margin-bottom: 15px; outline: none;
+}
+.brand-list { list-style: none; margin-bottom: 15px; }
+.brand-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; font-size: 13px; color: #555;
+}
+.brand-list input[type="checkbox"] { margin-right: 8px; accent-color: #5d3ebd; }
+.view-more { font-size: 13px; color: #5d3ebd; font-weight: 500; text-decoration: none; }
+
+/* --- CONTENT AREA (พื้นที่ด้านขวา) --- */
+.content-area { display: flex; flex-direction: column; gap: 20px; }
+
+/* CATALOG HEADER */
+.catalog-header {
+    display: flex; justify-content: space-between; align-items: center;
+    background-color: #fff; padding: 15px 20px; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.title-area h2 { font-size: 20px; font-weight: 600; display: inline-block; margin-right: 15px; color: #222;}
+.title-area .total-items { font-size: 13px; color: #777; }
+.action-area { display: flex; align-items: center; gap: 20px; }
+.sort-box { font-size: 13px; color: #555; display: flex; align-items: center; gap: 10px; }
+.sort-box select {
+    padding: 8px 12px; border: 1px solid #eee; border-radius: 6px;
+    outline: none; font-family: inherit; cursor: pointer;
+}
+.view-toggles { display: flex; gap: 5px; }
+.view-toggles button {
+    width: 36px; height: 36px; border: 1px solid #eee; background-color: #fff;
+    border-radius: 6px; cursor: pointer; color: #888; transition: 0.2s;
+}
+.view-toggles button.active { background-color: #f1effd; color: #5d3ebd; border-color: #5d3ebd; }
+
+/* --- PRODUCTS GRID & CARDS (ตารางและตัวการ์ดสินค้า) --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* ปรับเป็น 4 คอลัมน์ให้พอดีพื้นที่ */
+    gap: 18px;
+}
+.product-card {
+    background-color: #fff; border-radius: 12px; padding: 15px;
+    position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: 0.3s; display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+.discount-tag {
+    position: absolute; top: 12px; left: 12px; background-color: #ff4a73;
+    color: white; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+}
+.wishlist-btn {
+    position: absolute; top: 12px; right: 12px; background: none; border: none;
+    color: #aaa; font-size: 18px; cursor: pointer; transition: 0.2s;
+}
+.wishlist-btn:hover { color: #ff4a73; }
+.product-img {
+    height: 150px; display: flex; align-items: center; justify-content: center;
+    background-color: #f8f9fa; border-radius: 8px; margin-bottom: 15px;
+}
+.product-img i { font-size: 60px; color: #444; }
+.product-info { flex-grow: 1; }
+.product-info h3 {
+    font-size: 13px; font-weight: 400; color: #333; margin-bottom: 8px;
+    line-height: 1.4; height: 36px; display: -webkit-box;
+    -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.price-container { margin-bottom: 8px; }
+.price { font-size: 16px; font-weight: 600; color: #222; }
+.old-price { font-size: 12px; color: #aaa; text-decoration: line-through; margin-left: 5px; }
+.rating { display: flex; align-items: center; gap: 2px; font-size: 11px; color: #ffba08; }
+.rating span { color: #aaa; margin-left: 4px; }
+.add-to-cart-btn {
+    position: absolute; bottom: 15px; right: 15px; background-color: #f1f3f6;
+    color: #5d3ebd; border: 1px solid #e1e4e8; width: 32px; height: 32px;
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.2s;
+}
+.add-to-cart-btn:hover { background-color: #5d3ebd; color: white; border-color: #5d3ebd; }
+
+/* --- PAGINATION (เลขหน้า) --- */
+.pagination {
+    display: flex; justify-content: center; align-items: center;
+    gap: 8px; margin-top: 30px; margin-bottom: 20px;
+}
+.page-btn {
+    width: 36px; height: 36px; display: flex; justify-content: center; align-items: center;
+    background-color: #fff; border: 1px solid #eee; border-radius: 8px;
+    color: #555; font-size: 14px; cursor: pointer; transition: 0.2s;
+}
+.page-btn:hover { border-color: #5d3ebd; color: #5d3ebd; }
+.page-btn.active { background-color: #5d3ebd; color: white; border-color: #5d3ebd; }
+.pagination .dots { color: #888; }
